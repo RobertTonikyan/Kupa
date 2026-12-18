@@ -1,0 +1,14 @@
+import request from 'supertest';
+import { describe, it, expect } from 'vitest';
+import { createAPP } from '../src/app';
+
+const app = createAPP();
+
+describe(" GET /api/health", () => {
+    it("returns status ok", async () => {
+        const res = await request(app).get("/api/health");
+
+        expect(res.status).toBe(200);
+        expect(res.body).toEqual({ status: "ok" });
+    });
+});
